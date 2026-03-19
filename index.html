@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Furrista Café — Where every sip comes with a paw-sitivity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7efe6; 
+      --accent:#7a4b2a; 
+      --accent-2:#a67c52; 
+      --muted:#6b5a4a;
+      --card:#fff;
+      --glass: rgba(255,255,255,0.6);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:var(--bg); color:var(--muted); -webkit-font-smoothing:antialiased}
+
+    /* NAV */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(0deg, rgba(255,255,255,0.45), rgba(255,255,255,0.45));backdrop-filter: blur(4px);position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(122,75,42,0.06)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#fff;padding:6px}
+    .brand h1{font-size:18px;margin:0;color:var(--accent)}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--accent);color:#fff;padding:10px 14px;border-radius:12px;border:none;font-weight:600;cursor:pointer}
+    .hamb{display:none;border:none;background:transparent;font-size:22px}
+
+    
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;padding:48px;align-items:center}
+    .hero-card{background:linear-gradient(135deg,var(--card),var(--glass));padding:28px;border-radius:20px;box-shadow:0 8px 30px rgba(106,88,78,0.08)}
+    .hero h2{margin:6px 0 10px;color:var(--accent);font-size:28px}
+    .hero p{margin:0 0 18px}
+    .hero .meta{display:flex;gap:12px;align-items:center}
+    .hero .meta .pill{background:var(--accent-2);color:#fff;padding:8px 12px;border-radius:999px;font-weight:600}
+    .hero img{width:100%;border-radius:14px;display:block}
+
+    
+    .container{max-width:1100px;margin:28px auto;padding:0 18px}
+    .two-col{display:grid;grid-template-columns:1fr 380px;gap:22px}
+    .card{background:var(--card);padding:18px;border-radius:16px;box-shadow:0 8px 24px rgba(106,88,78,0.05)}
+    h3{color:var(--accent)}
+
+    
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .menu-item{display:flex;gap:12px;align-items:center}
+    .menu-item img{width:84px;height:64px;border-radius:10px;object-fit:cover}
+    .price{margin-left:auto;color:var(--accent);font-weight:700}
+
+    
+    .pets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .pet{position:relative;border-radius:12px;overflow:hidden}
+    .pet img{width:100%;height:210px;object-fit:cover;display:block}
+    .pet .overlay{position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(180deg, transparent, rgba(0,0,0,0.36));color:#fff}
+
+    
+    form label{display:block;margin:10px 0 6px;font-weight:600}
+    input[type=text],input[type=email],input[type=date],input[type=time],select{width:100%;padding:10px;border-radius:10px;border:1px solid #e6dcd1}
+    .small{font-size:13px;color:#7a6a5e}
+
+    
+    .stories{display:flex;flex-direction:column;gap:10px}
+
+    
+    .founders{display:flex;gap:12px;align-items:center}
+    .founders img{width:64px;height:64px;border-radius:999px;object-fit:cover}
+
+    
+    footer{padding:22px;color:#6a5a4b}
+
+    
+    .paws{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:40}
+    .paw{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--card),var(--glass));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(0,0,0,0.06);cursor:pointer}
+    .paw svg{width:28px;height:28px;fill:var(--accent)}
+    .paw:hover{transform:translateY(-6px);transition:all .18s}
+
+    
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .two-col{grid-template-columns:1fr}
+      .pets-grid{grid-template-columns:repeat(2,1fr)}
+      .nav-links{display:none}
+      .hamb{display:block}
+    }
+    @media (max-width:520px){
+      .pets-grid{grid-template-columns:1fr}
+      .brand img{width:48px;height:48px}
+    }
+
+    
+    .muted{color:#8b7b6e}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="brand">
+      <img id="logo" src="https://static.vecteezy.com/system/resources/previews/028/274/744/large_2x/pet-friendly-icon-pet-paw-or-dog-label-vet-clinic-shop-sticker-for-graphic-design-logo-website-social-media-mobile-app-ui-vector.jpg" alt="Furrista logo placeholder">
+      
+      <div>
+        <h1>Furrista Café</h1>
+        <div class="muted" style="font-size:12px">Where every sip comes with a paw-sitivity</div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#pets">Meet Our Pets</a>
+      <a href="#book">Book a Visit</a>
+      <a href="#contact">Contact</a>
+      <button class="btn-primary" id="bookTopBtn">Book Now</button>
+    </nav>
+
+    <button class="hamb" id="hambBtn">☰</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <div class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="pill muted">Open: 9am — 8pm • Sat & Sun: Pet Stories 3pm</div>
+          <div class="meta">
+            <div class="pill">Cozy • Pet-friendly</div>
+          </div>
+        </div>
+        <h2>Welcome to Furrista Café</h2>
+        <p>Relax with a warm cup of coffee while our gentle puppies and kittens play nearby. A perfect spot for couples, families, and kids — bright, safe, and full of paw-sitivity.</p>
+
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn-primary" onclick="scrollToSection('book')">Book a Visit</button>
+          <a href="#menu" style="padding:10px 14px;border-radius:12px;background:transparent;border:1px solid var(--accent);text-decoration:none;color:var(--accent);font-weight:700">See Menu</a>
+        </div>
+
+        <div style="margin-top:18px;font-size:14px" class="muted">Tip: Pet Stories runs only on Saturdays and Sundays at 3:00 PM — perfect for kids!</div>
+      </div>
+
+      <div>
+      
+        <img src="https://th.bing.com/th/id/OIP.DjkReapYaL_wzXnZN0N7OwHaEK?w=222&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="cute cafe" style="border-radius:14px;box-shadow:0 12px 40px rgba(106,88,78,0.06)">
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="two-col">
+        <div class="card">
+          <h3>About Furrista Café</h3>
+          <p>Furrista Café is a cozy concept café where every cup of coffee comes with a dash of furry joy. Designed for families and couples, our space is safe for kids to interact with well-supervised puppies and kittens while adults relax and enjoy our curated menu.</p>
+
+          <h4>Pet Stories (Weekend Special)</h4>
+          <p class="small">A soft, interactive storytelling session with the pets — Saturdays & Sundays at 3:00 PM. Recommended for kids and families. (Free with any table booking)</p>
+
+          <div style="margin-top:12px">
+            <h4>Founders</h4>
+            <div class="founders">
+              
+              <div>
+                <div style="font-weight:700">Anushka & Prathmesh</div>
+                <div class="small muted">Passionate about pets and coffee</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="card">
+          <h3>Quick Info</h3>
+          <p class="small"><strong>Hours:</strong> 9:00 AM — 8:00 PM (Daily)<br>
+          <strong>Weekends:</strong> Pet Stories at 3:00 PM<br>
+          <strong>Location:</strong> (Project Demo) — online details only</p>
+
+          <div style="margin-top:12px">
+            <h4>Connect</h4>
+            <p class="small">Instagram • Facebook • X</p>
+            <a class="btn-primary" href="#contact" style="display:inline-block;margin-top:6px">Contact Us</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+   <section id="menu" class="container" style="margin-top:18px">
+  <div class="card">
+    <h3>Menu Highlights</h3>
+    <div class="menu-grid" style="margin-top:12px">
+
+      
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Puppuccino</div>
+          <div class="small muted">Frothy warm milk with a sprinkle of cinnamon</div>
+        </div>
+        <div class="price">₹110</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Caramel Whisker Latte</div>
+          <div class="small muted">Latte topped with rich caramel drizzle</div>
+        </div>
+        <div class="price">₹130</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Mocha Meow</div>
+          <div class="small muted">Chocolate and espresso blend, rich & smooth</div>
+        </div>
+        <div class="price">₹140</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Honey Tail Tea</div>
+          <div class="small muted">Herbal tea infused with honey and mint</div>
+        </div>
+        <div class="price">₹90</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Berry Paw Smoothie</div>
+          <div class="small muted">Mixed berries, yogurt & love</div>
+        </div>
+        <div class="price">₹150</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Choco Pawshake</div>
+          <div class="small muted">Thick chocolate shake topped with cream</div>
+        </div>
+        <div class="price">₹160</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Vanilla Cloud</div>
+          <div class="small muted">Cold coffee with vanilla cream foam</div>
+        </div>
+        <div class="price">₹125</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Hazelnut Hug</div>
+          <div class="small muted">Iced hazelnut latte with brown sugar syrup</div>
+        </div>
+        <div class="price">₹150</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Matcha Paw-latte</div>
+          <div class="small muted">Smooth matcha with steamed milk</div>
+        </div>
+        <div class="price">₹155</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Classic Cold Brew</div>
+          <div class="small muted">Refreshing & bold, brewed overnight</div>
+        </div>
+        <div class="price">₹130</div>
+      </div>
+
+      <!-- Food -->
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Whisker Waffles</div>
+          <div class="small muted">Crispy waffles with maple syrup & berries</div>
+        </div>
+        <div class="price">₹180</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Paw-shaped Pancakes</div>
+          <div class="small muted">Fluffy pancakes with butter & honey</div>
+        </div>
+        <div class="price">₹160</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Cheesy Paw Pizza</div>
+          <div class="small muted">Mini cheese pizzas with oregano & love</div>
+        </div>
+        <div class="price">₹210</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Chicken Bites</div>
+          <div class="small muted">Crispy, tender & served with house dip</div>
+        </div>
+        <div class="price">₹220</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Veggie Paw Burger</div>
+          <div class="small muted">Fresh veggie patty with lettuce & mayo</div>
+        </div>
+        <div class="price">₹190</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Meow Mac & Cheese</div>
+          <div class="small muted">Creamy, cheesy, and comfort-filled</div>
+        </div>
+        <div class="price">₹210</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Furrista Fries</div>
+          <div class="small muted">Seasoned crispy fries with spicy dip</div>
+        </div>
+        <div class="price">₹120</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Garlic Purr Bread</div>
+          <div class="small muted">Toasted garlic bread with melted butter</div>
+        </div>
+        <div class="price">₹100</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Brownie Barks</div>
+          <div class="small muted">Warm gooey brownies with chocolate chips</div>
+        </div>
+        <div class="price">₹160</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div style="font-weight:700">Cookie Delights</div>
+          <div class="small muted">Freshly baked cookies with love</div>
+        </div>
+        <div class="price">₹90</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <section id="pets" class="container" style="margin-top:18px">
+      <h3>Meet Our Pets</h3>
+      <p class="small muted">Photos to delight — supervised, clean, and kid-friendly.</p>
+      <div class="pets-grid" style="margin-top:12px">
+        <div class="pet card"><img src="https://th.bing.com/th/id/OIP.kKBf8FoNYCG-9E7hco2DEAHaEo?w=208&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1" alt="pet1"><div class="overlay"><div style="font-weight:700">Milo • Puppy</div><div class="small">Playful & cuddly</div></div></div>
+        <div class="pet card"><img src="https://www.rd.com/wp-content/uploads/2021/04/GettyImages-146242247-scaled.jpg" alt="pet2"><div class="overlay"><div style="font-weight:700">Luna • Kitten</div><div class="small">Curious & gentle</div></div></div>
+        <div class="pet card"><img src="https://img.thepets.net/wp-content/uploads/white-pomeranian-spitz-puppy.jpg" alt="pet3"><div class="overlay"><div style="font-weight:700">Coco • Puppy</div><div class="small">Loves belly rubs</div></div></div>
+      </div>
+    </section>
+
+    <section id="book" class="container" style="margin-top:18px">
+      <div class="two-col">
+        <div class="card">
+          <h3>Book a Visit</h3>
+          <p class="small muted">Reserve a table and a supervised play area for kids. Bookings are required on busy days.</p>
+
+          <form id="bookingForm" onsubmit="return handleBooking(event)">
+            <label for="name">Full name</label>
+            <input id="name" type="text" placeholder="Your name" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+
+            <label for="date">Date</label>
+            <input id="date" type="date" required>
+
+            <label for="time">Time</label>
+            <input id="time" type="time" required>
+
+            <label for="people">People</label>
+            <select id="people">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5+</option>
+            </select>
+
+            <label for="notes">Notes (optional)</label>
+            <input id="notes" type="text" placeholder="Any special requests">
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn-primary" type="submit">Reserve</button>
+              <button type="button" onclick="clearForm()" style="padding:10px 14px;border-radius:12px;border:1px solid #e6dcd1;background:transparent">Clear</button>
+            </div>
+            <p id="bookingMsg" class="small muted" style="margin-top:8px"></p>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3>Pet Stories</h3>
+          <div class="stories">
+            <div class="small"><strong>When:</strong> Saturday & Sunday at 3:00 PM</div>
+            <div class="small">A gentle, children-focused storytelling session with pets nearby. Ideal for ages 4–10.</div>
+            <div style="margin-top:8px" class="small muted">Note: Pet Stories are included automatically with bookings on weekend dates.</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Booking tips</h4>
+            <div class="small muted">Choose a time when pets are active (late morning or late afternoon). Weekends fill up fastest — book early!</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="container" style="margin-top:18px">
+      <div class="card">
+        <h3>Contact Us</h3>
+        <p class="small muted">For this project demo we show online contact details only.</p>
+
+        <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:10px">
+          <div style="min-width:220px">
+            <div style="font-weight:700">Email</div>
+            <div class="small muted">hello@furrista.example</div>
+          </div>
+          <div style="min-width:220px">
+            <div style="font-weight:700">Phone</div>
+            <div class="small muted">+91 91681 69998</div>
+            <div class="small muted">+91 77090 57063</div>
+          </div>
+          <div style="min-width:220px">
+            <div style="font-weight:700">Social</div>
+             <div class="small muted">@prathameshh_9998</div>
+            <div class="small muted">@riiv.2508</div>
+          </div>
+        </div>
+    
+        <div style="margin-top:12px">
+          <h4>Send a quick message</h4>
+          <form id="contactForm" onsubmit="return handleContact(event)">
+            <label for="cname">Name</label>
+            <input id="cname" type="text" required>
+            <label for="cmsg">Message</label>
+            <input id="cmsg" type="text" required>
+            <div style="margin-top:10px">
+              <button class="btn-primary" type="submit">Send</button>
+            </div>
+            <p id="contactMsg" class="small muted" style="margin-top:8px"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="paws">
+    <div class="paw" title="Book a visit" onclick="scrollToSection('book')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm4 6c.83 0 1.5.67 1.5 1.5S16.83 11 16 11s-1.5-.67-1.5-1.5S15.17 8 16 8zM8 8c.83 0 1.5.67 1.5 1.5S8.83 11 8 11s-1.5-.67-1.5-1.5S7.17 8 8 8zM6.5 13c1.38 0 2.5 1.12 2.5 2.5S7.88 18 6.5 18 4 16.88 4 15.5 5.12 13 6.5 13zM17.5 13c1.38 0 2.5 1.12 2.5 2.5S18.88 18 17.5 18 15 16.88 15 15.5 16.12 13 17.5 13zM12 13c2.76 0 5 2.24 5 5v1H7v-1c0-2.76 2.24-5 5-5z"/></svg>
+    </div>
+  </div>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div>
+        <div style="font-weight:700">Furrista Café</div>
+        <div class="small muted">© 2025 — A project demo</div>
+      </div>
+      <div class="small muted">Designed with ❤ for pets & people</div>
+    </div>
+  </footer>
+
+  <script>
+    // simple nav for small screens
+    const hamb = document.getElementById('hambBtn');
+    hamb.addEventListener('click',()=>{
+      const links=document.querySelector('.nav-links');
+      if(links.style.display==='flex') links.style.display='none'; else links.style.display='flex';
+    });
+
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    }
+
+    // booking handling (no backend) -> store in localStorage as demo and show confirmation
+    function handleBooking(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const date=document.getElementById('date').value;
+      const time=document.getElementById('time').value;
+      const people=document.getElementById('people').value;
+      if(!name||!email||!date||!time){
+        document.getElementById('bookingMsg').textContent='Please fill required fields.';
+        return false;
+      }
+      // simple validation: date cannot be in the past
+      const selected=new Date(date+'T'+time);
+      const now=new Date();
+      if(selected<now){
+        document.getElementById('bookingMsg').textContent='Please pick a future date/time.';
+        return false;
+      }
+      const booking={name,email,date,time,people,notes:document.getElementById('notes').value};
+      const all=JSON.parse(localStorage.getItem('furrista_bookings')||'[]');
+      all.push(booking);
+      localStorage.setItem('furrista_bookings',JSON.stringify(all));
+
+      document.getElementById('bookingMsg').textContent='Booking confirmed! A demo confirmation has been saved (localStorage).';
+      document.getElementById('bookingForm').reset();
+      return false;
+    }
+
+    function clearForm(){document.getElementById('bookingForm').reset(); document.getElementById('bookingMsg').textContent='';}
+
+    // contact demo
+    function handleContact(e){
+      e.preventDefault();
+      const nm=document.getElementById('cname').value.trim();
+      const msg=document.getElementById('cmsg').value.trim();
+      if(!nm||!msg){document.getElementById('contactMsg').textContent='Please fill both fields.';return false}
+      // store messages locally as demo
+      const msgs=JSON.parse(localStorage.getItem('furrista_messages')||'[]');
+      msgs.push({name:nm,msg,at:new Date().toISOString()});
+      localStorage.setItem('furrista_messages',JSON.stringify(msgs));
+      document.getElementById('contactMsg').textContent='Thanks — message saved (demo).';
+      document.getElementById('contactForm').reset();
+      return false;
+    }
+
+    // quick hook: top book btn
+    document.getElementById('bookTopBtn').addEventListener('click',()=>scrollToSection('book'));
+
+    // prefill date min to today
+    (function(){
+      const d=document.getElementById('date');
+      if(d){
+        const today=new Date();
+        const yyyy=today.getFullYear();
+        const mm=("0"+(today.getMonth()+1)).slice(-2);
+        const dd=("0"+today.getDate()).slice(-2);
+        d.min=${yyyy}-${mm}-${dd};
+      }
+    })();
+  </script>
+</body>
+</html>
